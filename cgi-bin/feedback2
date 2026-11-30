@@ -1,0 +1,12 @@
+<FORM METHOD="post"
+ ACTION="http://web.mit.edu/bin/cgiecho/wwwdev/cgiemail/questions3.txt">
+ <INPUT TYPE="hidden" NAME="success" VALUE="http://cleanital.com/thankyou">
+ <INPUT TYPE="hidden" NAME="cgiemail-mailopt" VALUE="sync">
+ 
+
+Your e-mail address: <INPUT NAME="email"><p>
+Your name: <INPUT NAME="yourname"><p>
+Your quest: <INPUT NAME="quest"><p>
+Your favourite colour: <INPUT NAME="colour"><p>
+<INPUT TYPE="submit" value="Send e-mail">
+</FORM>

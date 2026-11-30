@@ -1,0 +1,681 @@
+/*----------------------------------------------------------------------------
+     Text and Background
+-----------------------------------------------------------------------------*/
+
+body {
+    background-color: #ffffff; /* Fallback for older browsers */
+    background-color: rgba(255, 255, 255, 0.877); /* Modern browsers with transparency support */
+}
+ 
+h1 {
+    color: #05336f;
+    text-shadow: 2px 2px white;
+    font-size: 400%;
+    text-align: center;
+    font-family: Arial,Helvetica,sans-serif;
+    padding-top: 5px;
+    
+}
+h2 {
+    color: #05336f;
+    text-shadow: 2px 2px white;
+    font-size: 34px;
+    text-align: center;
+    font-family: Arial,Helvetica,sans-serif;
+}
+h3 {
+    color: white;
+    text-shadow: 1px 1px #05336f;
+    font-size:28px;  
+}
+h4 {
+    color: #29ce5e;
+    font-size: 16px;
+    text-shadow: 2px 1px gold;
+    text-align: right;
+    padding-right: 10%;
+}
+p { 
+   color: white;
+   font-size: 22px;
+   text-align: center;
+   font-family: Arial,Helvetica,sans-serif;
+}
+
+#button {
+        text-align:center;
+        font-size: 24px;
+        padding: 15px 35px;
+        border: 2px solid #05336f;
+        border-radius: 12px;
+        color: #05336f;
+        cursor: pointer;
+        display: inline-block;
+        font-weight: 700;
+        line-height: 20px;
+        background-color: white;
+    
+}
+
+a:hover {
+    text-decoration: none;
+    color: #29ce5e;
+}
+
+#shadow {
+    background-color: white;
+    -webkit-box-shadow: 0px 17px 20px -10px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 17px 20px -10px rgba(0,0,0,0.75);
+    box-shadow: 0px 17px 20px -10px rgba(0,0,0,0.75);
+    -webkit-box-shadow: 0px 17px 20px -10px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 17px 20px -10px rgba(0,0,0,0.75);
+    box-shadow: 0px 17px 20px -10px rgba(0,0,0,0.75);
+}
+
+/* @group Blink */
+#blink {
+	-webkit-animation: blink .75s linear infinite;
+	-moz-animation: blink .75s linear infinite;
+	-ms-animation: blink .75s linear infinite;
+	-o-animation: blink .75s linear infinite;
+	 animation: blink .75s linear infinite;
+}
+@-webkit-keyframes blink {
+	0% { opacity: 1; }
+	50% { opacity: 1; }
+	50.01% { opacity: 0; }
+	100% { opacity: 0; }
+}
+@-moz-keyframes blink {
+	0% { opacity: 1; }
+	50% { opacity: 1; }
+	50.01% { opacity: 0; }
+	100% { opacity: 0; }
+}
+@-ms-keyframes blink {
+	0% { opacity: 1; }
+	50% { opacity: 1; }
+	50.01% { opacity: 0; }
+	100% { opacity: 0; }
+}
+@-o-keyframes blink {
+	0% { opacity: 1; }
+	50% { opacity: 1; }
+	50.01% { opacity: 0; }
+	100% { opacity: 0; }
+}
+@keyframes blink {
+	0% { opacity: 1; }
+	50% { opacity: 1; }
+	50.01% { opacity: 0; }
+	100% { opacity: 0; }
+}
+/* @end */
+ 
+/*------------------------------------------------------------------------------
+            Responsive Grid Layout
+------------------------------------------------------------------------------*/
+.content {
+    max-width: 500px;
+    margin: auto;
+}
+
+/* Extra small devices (portrait phones, less than 576px)
+// No media query since this is the default in Bootstrap*/
+
+/* Small devices (landscape phones, 576px and up)*/
+@media (min-width: 576px) {
+    .content {
+    max-width: 550px;
+    margin: auto;
+    }
+}
+
+/* Medium devices (tablets, 768px and up)*/
+@media (min-width: 768px) {
+    .content {
+    max-width: 650px;
+    margin: auto;
+    }
+}
+
+/* Large devices (desktops, 992px and up)*/
+@media (min-width: 992px) {
+    .content {
+    max-width: 800px;
+    margin: auto;
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up)*/
+@media (min-width: 1200px) {
+    .content {
+    max-width: 800px;
+    margin: auto;
+    }
+}
+
+/*------------------------------------------------------------------------------
+    Header
+------------------------------------------------------------------------------*/
+.header{
+    margin: auto;
+    margin-bottom: 3%;
+    
+}
+
+#headerlink{
+    margin: 2%;
+}
+/*------------------------------------------------------------------------------
+    Navigation Bar
+------------------------------------------------------------------------------*/
+/* Add a blue background color to the top navigation */
+.topnav {
+    background-color: #05336f;
+    margin: auto;
+	margin-bottom: 2%;
+    overflow: hidden;
+}
+/* Style the links inside the navigation bar */
+.topnav a {
+    float: left;
+    display: block;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 16px 16px;
+    text-decoration: none;
+    font-size: 17px;
+
+}
+
+/* Change the color of links on hover */
+.topnav a:hover {
+    background-color: #29ce5e;
+    color: black;
+}
+
+/* Hide the link that should open and close the topnav on small screens */
+.topnav .icon {
+    display: none;
+}
+/* When the screen is less than 650 pixels wide, hide all links, except for the first one ("Home"). Show the link that contains should open and close the topnav (.icon) */
+@media screen and (max-width: 720px) {
+  .topnav a:not(:first-child) {display: none;}
+  .topnav a.icon {
+    float: right;
+    display: block;
+  }
+}
+
+/* The "responsive" class is added to the topnav with JavaScript when the user clicks on the icon. This class makes the topnav look good on small screens (display the links vertically instead of horizontally) */
+@media screen and (max-width: 720px) {
+  .topnav.responsive {position: relative;}
+  .topnav.responsive a.icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .topnav.responsive a {
+    float: none;
+    display: block;
+    text-align: left;
+  }
+}
+ 
+  /* The dropdown container */
+  .dropdown {
+    float: left;
+    overflow: hidden;
+  }
+  
+  /* Dropdown button */
+  .dropdown .dropbtn {
+    font-size: 13px; 
+    border: none;
+    outline: none;
+    color: white;
+    padding: 10px 10px;
+    background-color: inherit;
+  }
+  
+  /* Add background color to navbar links on hover */
+  .navbar a:hover, .dropdown:hover .dropbtn {
+    background-color: #ffffff;
+    color: black;
+  }
+  
+  /* Dropdown content (hidden by default) */
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  
+  /* Links inside the dropdown */
+  .dropdown-content a {
+    float: none;
+    color: black;
+    padding: 10px 10px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+  }
+  
+  /* Add a grey background color to dropdown links on hover */
+  .dropdown-content a:hover {
+    background-color: #ddd;
+  }
+  
+  /* Show the dropdown menu on hover */
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+/*------------------------------------------------------------------------------
+    Featured 
+------------------------------------------------------------------------------*/
+/* Background box for featured content*/
+.featured {
+     background-color: #9c9c9c;
+     border-radius: 38px 38px 38px 38px;
+    -moz-border-radius: 38px 38px 38px 38px;
+    -webkit-border-radius: 38px 38px 38px 38px;
+     border: 1px solid #000000;
+    -webkit-box-shadow: -1px 30px 22px -16px rgba(0,0,0,7);
+    -moz-box-shadow: -1px 30px 22px -16px rgba(0,0,0,7);
+     box-shadow: -1px 30px 22px -16px rgba(0,0,0,7);
+	 padding: 8%;
+	 width: 99.893617021277%;
+	 margin-top: 3%;
+}
+#featured-p {
+	font-size: 20px;
+	font-weight: 200;
+	line-height: 27px;
+	padding: 2% 1% 2% 2%;
+	text-align: left;
+}
+
+#home {
+    margin: 10px 0 0 0;
+    
+}
+
+.feat-img {
+	margin: 10px;
+    float: right;	
+}
+
+/* call to action button*/
+#cbtn {
+    text-align:center;
+    font-size: 24px;
+    padding: 15px 35px;
+    border: 2px solid #05336f;
+    border-radius: 12px;
+    color: #05336f;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: 700;
+    line-height: 20px;
+    background-color: white;
+}
+#cbtn a:hover{
+    text-decoration: none;
+    font-color: #05336f;
+}
+
+/*------------------------------------------------------------------------------
+    Services 
+------------------------------------------------------------------------------*/
+/*  set the background to the service content area  */
+.services-container{
+    background: -moz-linear-gradient(top, rgba(195,195,195,0.86) 0%, rgba(195,195,195,0.86) 2%, rgba(254,197,36,0.98) 83%, rgba(254,197,36,1) 99%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top, rgba(195,195,195,0.86) 0%,rgba(195,195,195,0.86) 2%,rgba(254,197,36,0.98) 83%,rgba(254,197,36,1) 99%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom, rgba(195,195,195,0.86) 0%,rgba(195,195,195,0.86) 2%,rgba(254,197,36,0.98) 83%,rgba(254,197,36,1) 99%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#dbc3c3c3', endColorstr='#fec524',GradientType=0 ); /* IE6-9 */
+    border-radius: 38px 38px 38px 38px;
+    box-shadow: -1px 30px 22px -16px rgba(0,0,0,1);
+    margin-top: 5%;
+    padding: 6%;
+}
+/*    develope the style for pictures in the service container   */
+#services-img {
+    margin-top: 2%;
+    margin-right: 5%;
+    float: left;
+}
+
+/*------------------------------------------------------------------------------
+    Style
+------------------------------------------------------------------------------*/
+#style-p {
+    font-size: 20px;
+	font-weight: 200;
+	line-height: 27px;
+	padding: 0% 1% 0 1%;
+	text-align: center;
+}
+
+.style-pic {
+    -webkit-box-shadow: 0 15px 16px -12px #000000; 
+    box-shadow: 0 15px 16px -12px #000000;   
+    margin-top: 1%;
+    margin-bottom: 2%;
+}
+
+/* gpop container */
+.gpop {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+/* The actual gpop (appears on top) */
+.gpop .gpoptext {
+    visibility: hidden;
+    width: 95%;
+    background-color: #555;
+    color: #fff;
+    text-align: left;
+    border-radius: 6px;
+    padding: 8px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 55%;
+    left: 20%;
+    margin-left: -100px;
+}
+
+/* gpop arrow */
+.gpop .gpoptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
+
+/* Toggle this class when clicking on the gpop container (hide and show the gpop) */
+.gpop .show {
+    visibility: visible;
+    -webkit-animation: fadeIn 1.5s;
+    animation: fadeIn 1.5s
+}
+
+
+/* Add animation (fade in the gpop) */
+@-webkit-keyframes fadeIn {
+    from {opacity: 0;} 
+    to {opacity: 1;}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity:1 ;}
+}
+
+/*------------------------------------------------------------------------------
+           Article Layout
+------------------------------------------------------------------------------*/
+.article-container {
+    background: #ffc525;
+    border-radius: 38px 38px 38px 38px;
+    box-shadow: -1px 30px 22px -16px rgba(0,0,0,1);
+    margin-top: 5%;
+    padding: 2%;
+   
+}
+#article-img {
+    float: right;
+    height: 20%;
+    width: auto;
+    
+}
+
+#article-p {
+    clear: both;
+    text-align:left;
+}
+
+
+/*------------------------------------------------------------------------------
+           Footer 
+------------------------------------------------------------------------------*/
+.footer-container {
+    background:  #05336f;
+    webkit-box-shadow: -1px 30px 22px -16px rgba(0,0,0,7);
+    -moz-box-shadow: -1px 30px 22px -16px rgba(0,0,0,7);
+    box-shadow: -1px 30px 22px -16px rgba(0,0,0,7);
+	padding: 2%;
+    width: 99%;
+    margin-top: 3%;
+}
+
+#footer {
+    float: left;
+    text-align: left;
+    color: white;
+}
+/*------------------------------------------------------------------------------
+          Gallery Page
+------------------------------------------------------------------------------*/
+.container{
+	width: 280px;
+	height:auto;
+	padding: 2%;
+	border:1px solid gray;
+	-webkit-box-sizing:border-box;
+	-moz-box-sizing:border-box;
+	box-sizing:border-box;
+	background: white;	
+}
+.slider_wrapper{
+	overflow: hidden;
+	position:relative;
+	height:280px;
+	top:auto;
+}
+#image_slider{
+
+	position: relative;
+	height: auto;
+	list-style: none;
+	overflow: hidden;
+	float: left;
+	/*Chrom default padding for ul is 40px */
+	padding:0px;
+	margin:0px;
+}
+#image_slider li{
+	position: relative;
+	float: left;
+}
+.nvgt{
+	position:absolute;
+	top: 120px;
+	height: 50px;
+	width: 30px;
+	opacity: 0.6;
+}
+.nvgt:hover{
+	opacity: 0.9;
+}
+#prev{
+	height:72px;
+	width:68px;
+	position:absolute;
+	background:url('images/buttons.png') no-repeat;
+	top:50%;
+	margin-top:-36px;
+	cursor:pointer;
+	z-index:2000;
+	background-position:left top;
+	left:0
+}
+#next{
+	height:72px;
+	width:68px;
+	position:absolute;
+	background:url('images/buttons.png') no-repeat;
+	top:50%;
+	margin-top:-36px;
+	cursor:pointer;
+	z-index:2000;
+	background-position:right top;
+	right:0
+}
+/*------------------------------------------------------------------------------
+         Social
+------------------------------------------------------------------------------*/
+.social {
+    margin: 3% 5%;
+    float: left;
+}
+
+#fb {
+    margin: 0 3% 0 3%;
+}
+
+/*------------------------------------------------------------------------------
+         form
+------------------------------------------------------------------------------*/
+
+form ul, li {
+    margin:0;
+    padding:0;
+    list-style-type:none;
+}
+
+
+#regForm {
+    background:#edf1f4;
+    font-family: "Segoe UI", Candara, "Bitstream Vera Sans", "DejaVu Sans", "Bitstream Vera Sans", "Trebuchet MS", Verdana, "Verdana Ref", sans serif;
+    font-size:16px;
+    color:#444;
+}
+
+#regForm {
+    width:400px;
+    padding:0px;
+    background:#fefefe;
+    margin:0 auto;
+    border:1px solid #c4cddb;
+    border-top-color:#d3dbde;
+    border-bottom-color:#bfc9dc;
+    box-shadow:0 1px 1px #ccc;
+    border-radius:5px;
+    position:relative;
+}
+
+form ul li {
+    margin:10px 20px;
+
+}
+
+input[type=text], input[type=password], input[type=email] {
+    padding:10px 10px;
+    border:1px solid #29ce5e;
+    border-radius:5px;
+    box-shadow: 0 0 5px #0d5223 inset;
+    width:328px; /* 400 (#container) - 40 (li margins) -  10 (span paddings) - 20 (input paddings) - 2 (input borders) */
+    font-size:1em;
+    outline:0; /* remove webkit focus styles */
+}
+
+input:focus {
+    border:1px solid #29ce5e;
+    border-top-color:#75ce91;
+    border-bottom-color:#0af755;
+    box-shadow:0 0 5px #144925;
+}
+
+
+
+input[type = submit] {
+    border-color: #05336f;
+    float: right;
+    margin-right: 40px;
+    margin-bottom: 3%;
+    paddnig: 2%;
+}
+
+#checkbox {
+    float: left;
+    margin-left: 40px;
+}
+
+label {
+    color:#05336f;
+}
+#regForm span {
+    background:#fefefe;
+    padding:3px 5px;
+    display:block;
+    border-radius:5px;
+    margin-top:5px;
+}
+
+#pswd_info {   
+    position:absolute;
+    bottom:-190px;
+    bottom: -115px\9; /* IE Specific */
+    right:60px;
+    width:300px;
+    margin-bottom: 25px;
+    padding:5px;
+    background:#e5e2e2;
+    font-size:.875em;
+    border-radius:5px;
+    box-shadow:0 1px 3px #ccc;
+    border:1px solid #ddd;
+    text-align: left;
+
+}
+
+#pswd_info h4 {
+    margin:0 0 10px 0;
+    padding:0;
+    font-weight:normal;
+    text-align: center;
+}
+
+#pswd_info::before {
+    content: "\25B2";
+    position:absolute;
+    top:-12px;
+    left:45%;
+    font-size:14px;
+    line-height:14px;
+    color:#ddd;
+    text-shadow:none;
+    display:block;
+}
+
+.invalid {
+    background:url(/cleanital/images/cross.png) no-repeat 0 50%;
+    padding-left:22px;
+    line-height:24px;
+    color:#ec3f41;
+}
+.valid {
+    background:url(/cleanital/images/accept.png) no-repeat 0 50%;
+    padding-left:22px;
+    line-height:24px;
+    color:#3a7d34;
+}
+
+#pswd_info {
+    display:none;
+}
+
+.error {
+    color: red;
+}
+

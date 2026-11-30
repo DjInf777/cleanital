@@ -1,31 +1,10 @@
-# Environment and secrets
+# secrets (use emails/secrets.example.php as a template)
+emails/secrets.php
 .env
 .env.*
-!.env.example
-*.pem
-*.key
-*.p12
-*.pfx
-secrets/
-credentials/
-
-# Dependencies and build output
-node_modules/
-.next/
-dist/
-build/
-coverage/
-.cache/
-
-# Local tooling
+# server noise
+error_log
+error.log
+.ftpquota
+.leechprotect-conf
 .DS_Store
-.idea/
-.vscode/
-*.log
-
-# Backups and production exports
-backups/
-*.sql
-*.dump
-*.tar
-*.tar.gz
