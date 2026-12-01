@@ -1,0 +1,547 @@
+/*=============================================================================
+  1. RESET
+=============================================================================*/
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*=============================================================================
+  2. BASE / TYPOGRAPHY
+=============================================================================*/
+html,
+body {
+  background-color: #ffffff;
+  color: #302f2f;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #05336f;      /* company blue */
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.2);
+}
+
+h1 { font-size: 2em; }
+h2 { font-size: 1.75em; }
+h3 { font-size: 1.5em; }
+h4 { font-size: 1em; }
+h5 { font-size: 0.8em; }
+h6 { font-size: 0.6em; }
+
+.highlight-light {
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+p {
+  font-size: 1em;
+  margin-bottom: 15px;
+  color: #161515;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.2);
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.7s;
+  font-size: 1.25em;
+}
+a:hover {
+  color: #0056b3;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+li {
+  font-size: 0.85em;
+  margin-bottom: 0.5rem;
+}
+
+/*=============================================================================
+  3. CONTAINERS & COMPONENTS
+=============================================================================*/
+.container-fluid {
+  width: 100%;
+}
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.box {
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  margin: 5% auto;
+  padding: 2%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 75px;
+  overflow: hidden;
+}
+.box img {
+  width: 80%;
+  height: auto;
+}
+
+/*=============================================================================
+  4. BUTTONS
+=============================================================================*/
+button {
+  background-color: #f3f3f3;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s;
+}
+button:hover {
+  background-color: #0056b3;
+}
+
+/*=============================================================================
+  5. IMAGES & MEDIA
+=============================================================================*/
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/*=============================================================================
+  6. NAVIGATION
+=============================================================================*/
+.nav {
+  font-family: Arial, Helvetica, sans-serif;  /* Matches concad.php */
+  font-weight: bold;                         /* Matches concad.php */
+  font-size: 1.2em;
+  color: #05336f;                            /* Inherit color from body */
+  justify-content: center;                   /* Center the nav bar */
+  align-items: center;
+  margin: 1% auto;
+  padding: 0.5% 0.5%;   /* Correct: space, not comma */
+}
+
+.nav li a {
+  color: inherit;                            /* Keep body text color */
+  padding: 0.5em 1em;                                /* Correct: space, not comma */
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav li a:hover {
+  color: #d7f5e0;                            /* Optional: hover effect */
+}
+
+
+.icon {
+  display: none;
+}
+
+.dropdown {
+  position: relative;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: rgba(70, 69, 69, 0);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 4px 6px rgba(52, 40, 153, 0.1);
+  list-style: none;
+  margin-top: 10px;
+}
+.dropdown:hover .dropdown-menu,
+.dropdown-menu.active {
+  display: block;
+}
+.dropdown-menu li {
+  margin: 0.5% 0;
+}
+.dropdown-menu a {
+  color: #ffffff;
+  font-size: 1em;
+  transition: color 0.3s;
+}
+.dropdown-menu a:hover {
+  color: #a09797;
+}
+
+/*=============================================================================
+  7. SPECIFIC SECTIONS
+=============================================================================*/
+.header,
+.main,
+.service,
+.about {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Header sub-containers */
+.header .consched,
+.header .conlogo,
+.header .concontact,
+.header .conad {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2%;
+  height: 85px;
+}
+
+.main .conmenu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.main .conmenu .box {
+  width: 90%;
+  height: 60px;
+  margin: 0.2%;
+}
+
+/* Center the “Facilities Maintenance” title */
+.contitle {
+  width: 100%;
+  text-align: center;
+}
+
+/*=============================================================================
+   7a. SHOWCASE & SERVICE CARDS (ensure rounded corners + no clipping)
+=============================================================================*/
+
+/* Outer showcase box: auto height, rounded, no clipping */
+.conshowcase .box {
+  width: 100%;
+  background-color: #0c2846;
+  padding: .5%;
+  border-radius: 15px;
+  height: auto;            /* let it grow/shrink based on content */
+  display: flex;
+  flex-direction: column;  /* stack children top→bottom */
+  align-items: stretch;    /* stretch child “.box-servicecard” to full width */
+  overflow: visible;       /* allow content to overflow if needed (no clipping) */
+}
+
+/* --------------------------------------------------------------------------- */
+/* 1) Each service-card wrapper: auto height, rounded corners, clip image edges  */
+/* --------------------------------------------------------------------------- */
+.box-servicecard {
+  width: 100%;
+  height: auto;            /* let it grow to fit image + overlay */
+  border-radius: 15px;
+  overflow: hidden;        /* clip the image to the card’s rounded edges */
+  position: relative;      /* to position the overlay on top */
+  margin-bottom: 1rem;     /* optional spacing between cards */
+  background-color: #000;   /* fallback behind the image */
+}
+
+/* --------------------------------------------------------------------------- */
+/* 2) Service-card Images: fill width, auto height (no cropping on fixed height) */
+/* --------------------------------------------------------------------------- */
+.box-servicecard img,
+.box-servicecard .service-image {
+  display: block;
+  width: 100%;
+  height: auto;            /* maintain aspect ratio */
+  object-fit: cover;       /* image will fill width; height:auto prevents distortion */
+  margin: 0;               /* remove any extra margins */
+  border-top-left-radius: 15px;   /* match the parent’s top corners */
+  border-top-right-radius: 15px;  /* (only if the image is flush with the very top) */
+}
+
+/* --------------------------------------------------------------------------- */
+/* 3) Frosted/blur overlay behind .showcase-print                                  */
+/* --------------------------------------------------------------------------- */
+/* Note: selector is specifically .box-servicecard .showcase-print */
+.box-servicecard .showcase-print {
+  position: absolute;
+  bottom: 10px;               /* adjust vertical positioning over the image */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+
+  /* frosted glass look: semi-transparent + blur */
+  background-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  padding: 1px 5px;
+  border-radius: 8px;
+
+  color: #000;                /* ensure text contrasts against the overlay */
+  text-align: center;
+  font-size: clamp(0.85em, 3vw, 1.5em);
+  line-height: 1.3;
+
+  width: 80%;                /* how wide the overlay is relative to card */
+  max-width: auto;          /* optional cap on maximum width */
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+
+/*=============================================================================
+  8. SCROLL CONTAINER – horizontal card carousel
+=============================================================================*/
+.scroll-container {
+  display: flex;
+  white-space: nowrap;              /* Prevents line wrapping of flex children */
+  overflow-x: auto;                 /* Allow horizontal scroll */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* iOS momentum scrolling */
+  scrollbar-width: none;            /* Firefox: hide native scrollbar */
+  scroll-snap-type: x mandatory;     /* Snap each card to the left edge */
+  cursor: grab;                      /* “grab” cursor by default */
+  width: 100%;
+  position: relative;                /* for optional fade overlays */
+}
+.scroll-container::-webkit-scrollbar {
+  display: none;                     /* Hide scrollbar in WebKit */
+}
+.scroll-container.active {
+  cursor: grabbing;                  /* “grabbing” when dragging */
+}
+
+/* Each card‐wrapper inside the scroll container */
+.scroll-container .col-3 {
+  flex: 0 0 auto;                    /* Fixed‐width flex child (no grow or shrink) */
+  width: 300px;                       /* Adjust to the width you want each card */
+  margin-right: 10px;                 /* Spacing between cards */
+  scroll-snap-align: start;           /* Snap each card flush to left edge */
+}
+
+/* Style for the actual card container: .box-servicecard (or .box) */
+.scroll-container .col-3 .box-servicecard,
+.scroll-container .col-3 .box {
+  height: 250px;                      /* Example height—change as needed */
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: #ffffff;          /* Or whatever your card’s background is */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 1%;                        /* Optional inner padding */
+}
+
+/* Optional: If you want a subtle left/right fade to hint “scroll more” */
+.scroll-container::before,
+.scroll-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50px;
+  pointer-events: none;
+  z-index: 2;
+}
+.scroll-container::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(255,255,255,0.9), transparent);
+}
+.scroll-container::after {
+  right: 0;
+  background: linear-gradient(to left,  rgba(255,255,255,0.9), transparent);
+}
+
+/* OPTIONAL: On very small screens, show each card at 80% of viewport width */
+@media (max-width: 576px) {
+  .scroll-container .col-3 {
+    width: 80%;
+  }
+}
+
+
+/*=============================================================================
+  9. SITEMAP LAYOUT
+=============================================================================*/
+.sitemap {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 5% auto;
+  padding: 5%;
+}
+.sitemap-col {
+  flex: 1 1 calc(25% - 20px);
+  box-sizing: border-box;
+}
+/* Ensure any <li> inside gets normal spacing */
+.sitemap li {
+  margin-bottom: 0.5rem;
+}
+
+/*=============================================================================
+  10. SITEMAP LINK OVERRIDE (always smaller than <p>)
+=============================================================================*/
+/* Both <h6> and this rule ensure the sitemap links are smaller than normal <p> */
+.sitemap .sitemap-link {
+  margin: 0;              /* remove any extra spacing */
+  line-height: 1.2;       /* tighten the line-height */
+  font-size: 0.8em;       /* 80% of normal <p> */
+}
+.sitemap .sitemap-link a {
+  color: #05336f;         /* match your heading color, or adjust as needed */
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.sitemap .sitemap-link a:hover {
+  color: #29ce5e;         /* company green on hover */
+}
+
+/*=============================================================================
+  11. FOOTER & SOCIAL ICONS
+=============================================================================*/
+
+.footer,
+.conclient,
+.conart,
+.consitemap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: auto;
+}
+
+/* Center the sitemap title */
+#sitemap-heading {
+  text-align: center;
+}
+
+/* .consocial-container and .consocial can remain flex, but no fixed width on <a> */
+.consocial-container,
+.consocial {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;           /* horizontal spacing if needed */
+  height: auto;
+  margin-bottom: 2rem; /* adjust as needed */
+}
+
+/* Only color the icon; let the <a> be as big as its contents */
+.consocial a {
+  text-decoration: none;
+}
+
+.consocial i {
+  color: black;
+  transition: color 0.3s;
+  font-size: 1.5rem; /* or “fa-2x” classes on the <i> can control size */
+}
+
+.consocial i:hover {
+  color: blue;
+}
+
+/*=============================================================================
+  12. MEDIA QUERIES (NAV & LAYOUT)
+=============================================================================*/
+
+@media only screen and (max-width: 768px) {
+  .consched {
+    display: none !important;
+  }
+
+  .conmenu .box,
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background-color: #ffffff;
+  }
+  body {
+    padding-bottom: 4.5rem;
+  }
+
+  .icon {
+    display: flex;
+    font-size: 1.5rem;
+    margin-left: auto;
+    cursor: pointer;
+  }
+
+  .nav li a:not(.icon) {
+    display: none;
+  }
+  .nav.responsive {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .nav.responsive li a {
+    display: block;
+  }
+  .nav.responsive .dropdown-menu {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    display: none;
+  }
+  .nav.responsive .dropdown-menu.active {
+    display: block;
+  }
+
+  /* Hide the footer (sitemap) on mobile */
+  footer.footer {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .nav > li > a {
+    font-size: 1em;
+  }
+  .header,
+  .conmenu .box {
+    padding: 0.5%;
+  }
+  .consched,
+  .conlogo,
+  .concontact,
+  .conad {
+    height: auto;
+    padding: 0.5%;
+  }
+  /* Additional rules here */
+}
+
+/* <-- Make sure this closing brace is present */
+
+
+/*=============================================================================
+  13. (Optional) Additional Utility Classes
+=============================================================================*/
+/* You can add any extra overrides or helper classes below if needed */

@@ -1,0 +1,7 @@
+To: info@cleanital.com                          
+Subject: feedback
+                                                  
+What is your name?              [yourname]
+What is your quest?             [quest]          
+What is your favourite colour?  [colour]
+
